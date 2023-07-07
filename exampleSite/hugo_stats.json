@@ -1,7 +1,28 @@
 {
   "htmlElements": {
-    "tags": null,
-    "classes": null,
+    "tags": [
+      "a",
+      "article",
+      "h1",
+      "head",
+      "header",
+      "html",
+      "li",
+      "link",
+      "meta",
+      "nav",
+      "p",
+      "script",
+      "title",
+      "ul"
+    ],
+    "classes": [
+      "archive",
+      "next",
+      "prev",
+      "prev-next",
+      "title"
+    ],
     "ids": null
   }
 }
