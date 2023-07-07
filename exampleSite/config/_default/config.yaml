@@ -1,0 +1,6 @@
+title: Example Pagination Site
+module:
+  imports:
+    - path: github.com/faetools/module-pagination
+build:
+  writeStats: true
