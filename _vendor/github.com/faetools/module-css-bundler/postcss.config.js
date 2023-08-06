@@ -8,11 +8,65 @@
 // and set that to NODE_PATH in your path variables.
 // You will probably require a reboot for it to take effect.
 
+// We are collecting all the whitelists from the repository and its vendored modules.
+
+const fs = require('fs');
+const path = require('path');
+
+// Initialize the whitelists array with the hugo stats file
+const whitelists = [ './hugo_stats.json' ];
+
+// File pattern to look for
+const filePattern = 'config/_default/postcss-whitelist.json';
+
+// Function to check for the whitelist file and add it to the array
+function checkAndAddWhitelist(repoDir) {
+	const whitelist = path.join(repoDir, filePattern);
+	if (fs.existsSync(whitelist)) {
+		whitelists.push(whitelist);
+	}
+}
+
+// Function to recursively traverse directories and find whitelist files.
+function checkAndAddWhitelistAtDepth(baseDir, currentDepth) {
+	if (currentDepth === 0) {
+		checkAndAddWhitelist(baseDir);
+		return;
+	}
+
+	if (fs.existsSync(baseDir)) {
+		fs.readdirSync(baseDir).forEach((entry) => {
+			const entryPath = path.join(baseDir, entry);
+			if (fs.statSync(entryPath).isDirectory()) {
+				checkAndAddWhitelistAtDepth(entryPath, currentDepth - 1);
+			}
+		});
+	}
+}
+
+// Base directory from which to start the search
+var baseDir = './';
+
+// Check the current repository.
+checkAndAddWhitelist(baseDir);
+
+// If this is an example site, check the parent repository.
+if (path.basename(__dirname) === 'exampleSite') {
+	baseDir = '../';
+	checkAndAddWhitelist(baseDir);
+}
+
+// Check vendored modules.
+const vendorDir = path.join(baseDir, '_vendor');
+if (fs.existsSync(vendorDir)) {
+	checkAndAddWhitelistAtDepth(vendorDir, 3);
+}
+
 module.exports = {
 	plugins: {
 		// tree shaking: remove all unneeded css rules
 		'@fullhuman/postcss-purgecss': {
-			content: [ './hugo_stats.json' ],
+			content: whitelists,
 			defaultExtractor: (content) => {
 				let els = JSON.parse(content).htmlElements;
 				return [].concat(els.tags, els.classes, els.ids);
