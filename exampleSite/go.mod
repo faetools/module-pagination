@@ -5,6 +5,6 @@ go 1.23.2
 replace github.com/faetools/module-pagination => ../
 
 require (
-	github.com/faetools/module-css-bundler v0.0.0-20261227161850-845fe031e2d6 // indirect
+	github.com/faetools/module-css-bundler v0.0.0-20261228230144-b965019dec99 // indirect
 	github.com/faetools/module-pagination v0.0.0-20230707230252-8c8b4891e287 // indirect
 )
