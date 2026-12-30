@@ -3,6 +3,30 @@
 
 [![Template Reference](https://img.shields.io/badge/reference-templates-blue)](docs/reference.md) ![Template Coverage](https://img.shields.io/badge/template_coverage-100%25-brightgreen)
 
+<h3 align="center">Links to the page before and the page after</h3>
+
+A Hugo module with a partial that ends a page with links to the previous and the next page of its section, by their titles, so that readers can go through a blog or a course page by page.
+
+## Usage
+
+Import the module in the configuration of the site or module:
+
+```yaml
+module:
+  imports:
+    - path: github.com/faetools/module-pagination
+```
+
+Then put the links into the layout of single pages:
+
+```go-html-template
+{{ partial "prev-next" . }}
+```
+
+The first and the last page of a section have one link only.
+
+Its style goes into the bundle of [module-css-bundler](https://github.com/faetools/module-css-bundler), so each page needs `{{ partial "head/css" . }}` in its head.
+
 ## Additional Information
 
 - [**Template Reference**](docs/reference.md): the partials, shortcodes and render hooks, as their contracts document them.
