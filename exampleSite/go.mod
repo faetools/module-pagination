@@ -1,10 +1,10 @@
 module github.com/faetools/module-pagination/exampleSite
 
-go 1.23.2
+go 1.27
 
 replace github.com/faetools/module-pagination => ../
 
 require (
-	github.com/faetools/module-css-bundler v0.0.0-20270101050951-20841ebc66e9 // indirect
+	github.com/faetools/module-css-bundler v0.0.0-20270101155451-071f54fc36d7 // indirect
 	github.com/faetools/module-pagination v0.0.0-20230707230252-8c8b4891e287 // indirect
 )
